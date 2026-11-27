@@ -25,4 +25,10 @@ Este repositorio contiene el desarrollo del **Momento 2: Misión de Apropiación
 
 Por qué dividir el CSS en varios archivos facilita el trabajo en equipo.
 
-Cómo esta metodología evita la guerra de especificidad manteniendo un peso plano (valor 10).
+Cómo esta metodología evita la guerra de especificidad manteniendo un peso plano (valor 10). 
+
+## Hallazgos: Grid CSS Avanzado
+
+1. **Legibilidad con `grid-template-areas`:** Usar nombres descriptivos para las zonas del layout (`header`, `contenido`, `footer` o `sidebar`) permite ver la distribución de la pantalla casi como un mapa visual dentro del mismo CSS. Así es mucho más fácil entender dónde va cada bloque y hacer cambios sin perderse contando líneas o coordenadas numéricas.
+2. **Matemática de `repeat(auto-fit, minmax(280px, 1fr))`:** El navegador calcula cuántas columnas de al menos `280px` caben en el ancho disponible sin desbordarse. El espacio restante se reparte en partes iguales con `1fr` para que las tarjetas crezcan parejo, y cuando el ancho ya no alcanza para otra columna sin bajar de `280px`, los elementos pasan solos a la siguiente fila; además, `auto-fit` colapsa los carriles vacíos para que las tarjetas ocupen todo el ancho disponible de forma limpia.
+3. **Regla de oro entre Grid y Flexbox:** Grid se usa para la macro-arquitectura bidimensional (organizar filas y columnas de la estructura general y de la vitrina de productos), mientras que Flexbox se reserva para componentes pequeños o internos unidimensionales (como alinear enlaces o acomodar el contenido y el botón dentro de una tarjeta).
